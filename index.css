@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palet wajib PRD */
+  --color-forest: #1f4d36; /* primary */
+  --color-sage: #eef4f0; /* surface */
+  --color-sand: #f7f5ef; /* background */
+  --color-brand: #d97706; /* accent amber */
+  --color-ink: #14261d; /* teks utama */
+
+  /* Turunan palet: hover, teks kecil beraksen, teks sekunder, garis */
+  --color-forest-deep: #173b29;
+  --color-forest-night: #0e2419;
+  --color-brand-bright: #ee9418;
+  --color-brand-ink: #a8500a;
+  --color-ink-soft: #4a5d52;
+  --color-line: #dbe3dc;
+
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Noto Serif", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+
+  --shadow-soft: 0 1px 2px rgb(20 38 29 / 0.04), 0 14px 32px -18px rgb(20 38 29 / 0.22);
+  --shadow-lift: 0 2px 6px rgb(20 38 29 / 0.06), 0 28px 48px -22px rgb(20 38 29 / 0.34);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-sand);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  /* Ruang untuk navbar sticky saat lompat ke anchor */
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  section:focus,
+  section:focus-visible {
+    outline: none;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background-color: var(--color-forest);
+    color: #fff;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold whitespace-nowrap transition duration-200 ease-out active:scale-[0.98];
+  }
+
+  .btn-accent {
+    @apply bg-brand text-ink hover:bg-brand-bright;
+    box-shadow: 0 14px 26px -14px rgb(217 119 6 / 0.85);
+  }
+
+  .btn-primary {
+    @apply bg-forest text-white hover:bg-forest-deep;
+  }
+
+  .btn-light {
+    @apply bg-white text-forest hover:bg-sage;
+  }
+
+  .btn-outline {
+    @apply bg-white text-forest ring-1 ring-forest/25 ring-inset hover:bg-forest hover:text-white hover:ring-forest;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1.5 text-[11px] leading-none font-bold tracking-[0.14em] text-ink uppercase;
+  }
+
+  .section-title {
+    @apply font-display text-[1.75rem] leading-[1.15] font-bold tracking-[-0.01em] text-forest sm:text-4xl;
+  }
+
+  .section-lead {
+    @apply mt-3 max-w-xl text-[15px] leading-relaxed text-ink-soft sm:text-base;
+    text-wrap: pretty;
+  }
+
+  .card {
+    @apply rounded-3xl bg-white shadow-soft ring-1 ring-line/70;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero-scrim {
+  background: linear-gradient(
+    180deg,
+    rgb(14 36 25 / 0.12) 0%,
+    rgb(14 36 25 / 0.5) 42%,
+    rgb(14 36 25 / 0.93) 100%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(14 36 25 / 0.92) 0%,
+        rgb(14 36 25 / 0.74) 32%,
+        rgb(14 36 25 / 0.28) 60%,
+        rgb(14 36 25 / 0) 84%
+      ),
+      linear-gradient(0deg, rgb(14 36 25 / 0.5) 0%, rgb(14 36 25 / 0) 46%);
+  }
+}
+
+.hero-image {
+  animation: hero-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.video-scrim {
+  background: linear-gradient(
+    0deg,
+    rgb(14 36 25 / 0.88) 0%,
+    rgb(14 36 25 / 0.35) 55%,
+    rgb(14 36 25 / 0.5) 100%
+  );
+}
+
+/* ---------- Peta: latar saat iframe belum/gagal dimuat ---------- */
+.map-placeholder {
+  background-color: #e4ece6;
+  background-image:
+    linear-gradient(118deg, transparent 47%, #fff 47%, #fff 49.4%, transparent 49.4%),
+    linear-gradient(24deg, transparent 60%, #fff 60%, #fff 61.8%, transparent 61.8%),
+    linear-gradient(164deg, transparent 28%, rgb(255 255 255 / 0.75) 28%, rgb(255 255 255 / 0.75) 29.1%, transparent 29.1%),
+    radial-gradient(circle at 80% 20%, #d3e2d7 0 16%, transparent 16.4%),
+    radial-gradient(circle at 16% 80%, #d3e2d7 0 21%, transparent 21.4%),
+    radial-gradient(circle at 58% 92%, #cfe0ea 0 9%, transparent 9.4%);
+}
+
+/* ---------- Lightbox: sisakan ruang untuk bilah atas & keterangan ---------- */
+.lightbox-image {
+  max-height: calc(100vh - 13.5rem); /* fallback browser lama */
+  max-height: calc(100svh - 13.5rem);
+}
+
+/* ---------- Utilitas kecil ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Animasi ---------- */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.animate-fade {
+  animation: fade-in 0.25s ease-out both;
+}
+
+.animate-pop {
+  animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gallery-item {
+  animation: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+/* Reveal saat scroll: konten terlihat secara default, lalu
+   disembunyikan HANYA setelah pengguna mulai menggulir (lihat useScrollReveal). */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-in {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
